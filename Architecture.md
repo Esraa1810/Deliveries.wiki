@@ -1,4 +1,3 @@
-# Architecture
 ```mermaid
 graph TD
     subgraph ClientLayer
