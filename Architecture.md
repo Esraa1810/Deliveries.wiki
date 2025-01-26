@@ -8,7 +8,7 @@ graph TD
 
     subgraph AccessLayer
         C[React Native]
-        D[Web Browser]
+        
     end
 
     subgraph ServiceLayer
