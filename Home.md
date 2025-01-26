@@ -1,6 +1,6 @@
 # Welcome to the Deliveries wiki!
 
-## The Association's Brief Description
+## The project Brief Description
 ```mermaid
 graph TD
    A[Deliveries Platform] --> B[User Management]
