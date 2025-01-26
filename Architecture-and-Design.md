@@ -1,48 +1,38 @@
 # Architecture
-
-# Design
 ```mermaid
+graph TD
+    subgraph ClientLayer
+        A[Mobile App iOS/Android]
+        B[Admin Dashboard]
+    end
 
-classDiagram
-    class User {
-        String id
-        String name
-        String role
-    }
-    
-    class Shipment {
-        String id
-        String origin
-        String destination
-        String status
-        String driverId
-        Number price
-        Timestamp createdAt
-    }
-    
-    class Vehicle {
-        String id
-        String type
-        String licensePlate
-        String driverId
-    }
-    
-    class Transaction {
-        String id
-        String shipmentId
-        Number amount
-        String status
-        Timestamp date
-    }
-    
-    class Document {
-        String id
-        String shipmentId
-        String type
-        String url
-    }
+    subgraph AccessLayer
+        C[React Native]
+        D[Web Browser]
+    end
 
-    User "1" -- "many" Shipment : manages
-    Vehicle "1" -- "many" Shipment : assigned-to
-    User "1" -- "many" Shipment : receives notifications
-    Shipment "1" -- "many" Document : has
+    subgraph ServiceLayer
+        E[User Management]
+        F[Delivery Management]
+        G[Analytics Manager]
+        H[Communication Manager]
+
+        E --> E1[Authentication]
+        E --> E2[Role Control]
+        F --> F1[Tracking]
+        F --> F2[Route Planning]
+        G --> G1[Reports]
+        H --> H1[Real-time Updates]
+    end
+
+    subgraph DatabaseLayer
+        I[MongoDB]
+        J[Redis Cache]
+    end
+
+    ClientLayer --> AccessLayer
+    AccessLayer --> ServiceLayer
+    ServiceLayer --> DatabaseLayer
+
+
+
