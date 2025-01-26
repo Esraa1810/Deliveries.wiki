@@ -1,6 +1,7 @@
 # Architecture
 
 # Design
+```mermaid
 
 classDiagram
     class User {
