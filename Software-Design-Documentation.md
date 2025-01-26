@@ -1,4 +1,3 @@
-# Software Design Documentation
 
 ## The Association's Brief Description
 ```mermaid
