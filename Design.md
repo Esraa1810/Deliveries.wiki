@@ -22,7 +22,7 @@ classDiagram
         +String companyName
         +String businessLicense
         +Number totalShipments
-        +Array~String~ preferredDrivers
+        +Array preferredDrivers
         +createShipment()
         +trackShipment()
         +rateDriver()
@@ -58,7 +58,7 @@ classDiagram
         +Timestamp pickupDate
         +Timestamp deliveryDate
         +Object requirements
-        +Array~String~ images
+        +Array images
         +Boolean isUrgent
         +createShipment()
         +updateStatus()
@@ -100,7 +100,7 @@ classDiagram
         +Timestamp lastMaintenance
         +updateDetails()
         +trackLocation()
-        +scheduleMaintenancnce()
+        +scheduleMaintenance()
     }
     
     class Transaction {
@@ -143,7 +143,7 @@ classDiagram
         +Object currentLocation
         +String currentAddress
         +Timestamp lastUpdate
-        +Array~Object~ route
+        +Array route
         +Timestamp estimatedDelivery
         +Object driverInfo
         +Number progress
@@ -175,7 +175,7 @@ classDiagram
         +Boolean trafficOptimized
         +String weatherConditions
         +Timestamp estimatedArrival
-        +Array~String~ recommendations
+        +Array recommendations
         +calculateOptimalRoute()
         +predictDeliveryTime()
         +generateRecommendations()
@@ -202,34 +202,22 @@ classDiagram
     User <|-- TruckDriver
     
     %% Composition and Association relationships
-    CargoOwner "1" --> "many" Shipment : creates
-    TruckDriver "1" --> "many" JobApplication : submits
+    CargoOwner "1" --> "*" Shipment : creates
+    TruckDriver "1" --> "*" JobApplication : submits
     TruckDriver "1" --> "1" Vehicle : owns
     
-    Shipment "1" --> "many" JobApplication : receives
+    Shipment "1" --> "*" JobApplication : receives
     Shipment "1" --> "1" TrackingData : has
-    Shipment "1" --> "many" Document : contains
+    Shipment "1" --> "*" Document : contains
     Shipment "1" --> "1" AIInsights : analyzes
     
     JobApplication "1" --> "1" Transaction : generates
-    User "1" --> "many" Notification : receives
+    User "1" --> "*" Notification : receives
     TruckDriver "1" --> "1" EarningsReport : has
     
-    Transaction "many" --> "1" EarningsReport : contributes to
-    Vehicle "1" --> "many" TrackingData : provides location
+    Transaction "*" --> "1" EarningsReport : contributes_to
+    Vehicle "1" --> "*" TrackingData : provides_location
     
     %% Additional relationships
-    User "many" --> "many" User : rates
-    Shipment "1" --> "many" Transaction : involves payment
-    
-    classDef userClass fill:#E3F2FD
-    classDef shipmentClass fill:#E8F5E8
-    classDef paymentClass fill:#FFF3E0
-    classDef trackingClass fill:#F3E5F5
-    classDef serviceClass fill:#FFEBEE
-    
-    class User,CargoOwner,TruckDriver userClass
-    class Shipment,JobApplication shipmentClass
-    class Transaction,EarningsReport paymentClass
-    class TrackingData,AIInsights trackingClass
-    class Notification,Document,Vehicle serviceClass
+    User "*" --> "*" User : rates
+    Shipment "1" --> "*" Transaction : involves_payment
