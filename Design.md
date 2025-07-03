@@ -1,223 +1,114 @@
 ```mermaid
 classDiagram
     class User {
-        <<abstract>>
         +String id
         +String name
         +String email
-        +String phone
         +String role
-        +String profilePicture
         +Number rating
-        +Boolean isVerified
-        +Timestamp createdAt
-        +Timestamp lastActive
-        +Object preferences
-        +authenticate()
-        +updateProfile()
-        +logout()
+        +Boolean verified
+        +Date created
+        +auth()
+        +update()
     }
     
     class CargoOwner {
-        +String companyName
-        +String businessLicense
-        +Number totalShipments
-        +Array preferredDrivers
-        +createShipment()
-        +trackShipment()
-        +rateDriver()
-        +viewAnalytics()
+        +String company
+        +Number shipments
+        +create()
+        +track()
+        +rate()
     }
     
-    class TruckDriver {
-        +String licenseNumber
-        +Number completedJobs
-        +Number totalEarnings
-        +String vehicleId
-        +Boolean isAvailable
-        +Object currentLocation
-        +String workingHours
-        +findJobs()
-        +acceptJob()
-        +updateLocation()
-        +manageEarnings()
+    class Driver {
+        +String license
+        +Number jobs
+        +Number earnings
+        +Boolean available
+        +Object location
+        +find()
+        +accept()
+        +update()
     }
     
     class Shipment {
         +String id
-        +String title
-        +String cargoType
-        +String pickupLocation
-        +String deliveryLocation
-        +Object pickupCoordinates
-        +Object deliveryCoordinates
+        +String type
+        +String pickup
+        +String delivery
         +String status
         +Number budget
-        +String cargoOwnerId
-        +String assignedDriverId
-        +Timestamp pickupDate
-        +Timestamp deliveryDate
-        +Object requirements
-        +Array images
-        +Boolean isUrgent
-        +createShipment()
-        +updateStatus()
-        +calculateRoute()
-        +generateTrackingData()
+        +String ownerId
+        +String driverId
+        +Date pickup
+        +create()
+        +update()
+        +track()
     }
     
-    class JobApplication {
+    class Application {
         +String id
         +String jobId
         +String driverId
-        +String cargoOwnerId
-        +Number bidAmount
+        +Number bid
         +String status
-        +String message
-        +Number estimatedTime
-        +Timestamp appliedAt
-        +Timestamp respondedAt
-        +Number cargoOwnerRating
-        +Object jobInfo
-        +Object driverInfo
-        +submitApplication()
-        +updateStatus()
-        +calculateMatch()
+        +Date applied
+        +submit()
+        +update()
     }
     
     class Vehicle {
         +String id
         +String type
-        +String licensePlate
-        +String model
-        +String year
+        +String plate
         +Number capacity
         +String driverId
-        +Boolean isActive
-        +Object currentLocation
-        +String fuelType
-        +Number mileage
-        +Timestamp lastMaintenance
-        +updateDetails()
-        +trackLocation()
-        +scheduleMaintenance()
+        +Boolean active
+        +update()
+        +track()
     }
     
-    class Transaction {
+    class Payment {
         +String id
         +String type
-        +String fromUserId
-        +String toUserId
-        +String jobId
         +Number amount
-        +String currency
         +String status
-        +String paymentMethod
-        +Timestamp createdAt
-        +Object escrowDetails
-        +String disputeId
-        +processPayment()
-        +createEscrow()
-        +resolveDispute()
+        +Date created
+        +process()
+        +escrow()
+    }
+    
+    class Tracking {
+        +String id
+        +String shipmentId
+        +Object location
+        +Date updated
+        +Array route
+        +Number progress
+        +update()
+        +eta()
     }
     
     class Notification {
         +String id
         +String userId
         +String type
-        +String title
-        +String body
-        +Object data
-        +String priority
-        +Boolean isRead
-        +Timestamp createdAt
-        +Timestamp readAt
-        +sendNotification()
-        +markAsRead()
-        +scheduleNotification()
-    }
-    
-    class TrackingData {
-        +String id
-        +String shipmentId
-        +Object currentLocation
-        +String currentAddress
-        +Timestamp lastUpdate
-        +Array route
-        +Timestamp estimatedDelivery
-        +Object driverInfo
-        +Number progress
-        +String nextMilestone
-        +updateLocation()
-        +calculateETA()
-        +generateInsights()
-    }
-    
-    class EarningsReport {
-        +String id
-        +String userId
-        +String period
-        +Number totalEarnings
-        +Number jobCount
-        +Number averagePerJob
-        +Object dailyEarnings
-        +Timestamp startDate
-        +Timestamp endDate
-        +Number projectedMonthly
-        +generateReport()
-        +exportData()
-    }
-    
-    class AIInsights {
-        +String id
-        +String shipmentId
-        +Number deliveryProbability
-        +Boolean trafficOptimized
-        +String weatherConditions
-        +Timestamp estimatedArrival
-        +Array recommendations
-        +calculateOptimalRoute()
-        +predictDeliveryTime()
-        +generateRecommendations()
-    }
-    
-    class Document {
-        +String id
-        +String shipmentId
-        +String userId
-        +String type
-        +String fileName
-        +String url
-        +Number fileSize
-        +String mimeType
-        +Timestamp uploadedAt
-        +Boolean isVerified
-        +uploadDocument()
-        +verifyDocument()
-        +deleteDocument()
+        +String message
+        +Boolean read
+        +send()
+        +read()
     }
 
-    %% Inheritance relationships
+    %% Relationships
     User <|-- CargoOwner
-    User <|-- TruckDriver
+    User <|-- Driver
     
-    %% Composition and Association relationships
-    CargoOwner "1" --> "*" Shipment : creates
-    TruckDriver "1" --> "*" JobApplication : submits
-    TruckDriver "1" --> "1" Vehicle : owns
+    CargoOwner "1" --> "*" Shipment
+    Driver "1" --> "*" Application
+    Driver "1" --> "1" Vehicle
     
-    Shipment "1" --> "*" JobApplication : receives
-    Shipment "1" --> "1" TrackingData : has
-    Shipment "1" --> "*" Document : contains
-    Shipment "1" --> "1" AIInsights : analyzes
+    Shipment "1" --> "*" Application
+    Shipment "1" --> "1" Tracking
+    Shipment "1" --> "1" Payment
     
-    JobApplication "1" --> "1" Transaction : generates
-    User "1" --> "*" Notification : receives
-    TruckDriver "1" --> "1" EarningsReport : has
-    
-    Transaction "*" --> "1" EarningsReport : contributes_to
-    Vehicle "1" --> "*" TrackingData : provides_location
-    
-    %% Additional relationships
-    User "*" --> "*" User : rates
-    Shipment "1" --> "*" Transaction : involves_payment
+    User "1" --> "*" Notification
